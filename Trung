@@ -1,0 +1,1069 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Trang Quản Trị</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+        body {
+            background: #f0f2f5;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+            transition: all 0.3s;
+        }
+        .bg-custom {
+            background-size: cover !important;
+            background-position: center !important;
+            background-repeat: no-repeat !important;
+        }
+        .container {
+            background: #fff;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 420px;
+            max-width: 100%;
+        }
+        .container h1 {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #1a1a2e;
+        }
+        .container input {
+            width: 100%;
+            padding: 12px;
+            margin-bottom: 15px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+        }
+        .container button {
+            width: 100%;
+            padding: 12px;
+            color: #fff;
+            border: none;
+            border-radius: 6px;
+            font-size: 18px;
+            cursor: pointer;
+        }
+        .container button:hover {
+            opacity: 0.9;
+        }
+        .btn-admin {
+            background: #e67e22;
+        }
+        .btn-admin:hover {
+            background: #d35400;
+        }
+        .btn-user {
+            background: #2ecc71;
+        }
+        .btn-user:hover {
+            background: #27ae60;
+        }
+        .btn-register {
+            background: #3498db;
+        }
+        .btn-register:hover {
+            background: #2980b9;
+        }
+        .error {
+            color: red;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        .success {
+            color: green;
+            text-align: center;
+            margin-top: 10px;
+            display: none;
+        }
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #999;
+            font-size: 14px;
+            position: relative;
+        }
+        .divider::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: #ddd;
+            z-index: 0;
+        }
+        .divider span {
+            background: #fff;
+            padding: 0 15px;
+            position: relative;
+            z-index: 1;
+        }
+        .switch-link {
+            text-align: center;
+            margin-top: 15px;
+            color: #4a6cf7;
+            cursor: pointer;
+        }
+        .switch-link:hover {
+            text-decoration: underline;
+        }
+        .panel {
+            display: none;
+            width: 100%;
+            max-width: 1000px;
+        }
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #fff;
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+        .header h1 {
+            font-size: 24px;
+            color: #1a1a2e;
+        }
+        .header button {
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            padding: 10px 25px;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .card {
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            margin-bottom: 20px;
+        }
+        .card h2 {
+            margin-bottom: 15px;
+            color: #1a1a2e;
+            font-size: 20px;
+        }
+        .card input[type="file"] {
+            width: 100%;
+            padding: 10px;
+            border: 2px dashed #ccc;
+            border-radius: 6px;
+            margin-bottom: 10px;
+        }
+        .card input[type="color"] {
+            width: 60px;
+            height: 40px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+        }
+        .card textarea {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            min-height: 100px;
+            font-size: 16px;
+            resize: vertical;
+        }
+        .card button {
+            background: #2ecc71;
+            color: #fff;
+            border: none;
+            padding: 8px 18px;
+            border-radius: 6px;
+            cursor: pointer;
+            margin-top: 10px;
+            margin-right: 5px;
+            font-size: 14px;
+        }
+        .card button.danger {
+            background: #e74c3c;
+        }
+        .card button.danger:hover {
+            background: #c0392b;
+        }
+        .card button.copy-btn {
+            background: #f39c12;
+        }
+        .card button.copy-btn:hover {
+            background: #d68910;
+        }
+        .preview {
+            margin-top: 15px;
+            padding: 15px;
+            background: #f8f9fa;
+            border-radius: 6px;
+            min-height: 50px;
+        }
+        .preview img {
+            max-width: 100%;
+            max-height: 300px;
+            display: block;
+            margin-top: 10px;
+        }
+        .text-item {
+            padding: 10px;
+            background: #fff;
+            border-left: 4px solid #4a6cf7;
+            margin-bottom: 8px;
+            border-radius: 4px;
+            position: relative;
+            padding-right: 100px;
+        }
+        .text-item .btn-group {
+            position: absolute;
+            top: 5px;
+            right: 5px;
+            display: flex;
+            gap: 5px;
+        }
+        .text-item .btn-group button {
+            padding: 3px 10px;
+            font-size: 12px;
+            margin: 0;
+        }
+        .text-item .btn-group button.copy-btn {
+            background: #f39c12;
+        }
+        .text-item .btn-group button.copy-btn:hover {
+            background: #d68910;
+        }
+        .text-item .btn-group button.del-btn {
+            background: #e74c3c;
+        }
+        .text-item .btn-group button.del-btn:hover {
+            background: #c0392b;
+        }
+        .text-item img {
+            max-width: 100%;
+            max-height: 200px;
+            margin-top: 10px;
+            border-radius: 6px;
+        }
+        .view-count {
+            text-align: center;
+            padding: 15px;
+            color: #666;
+            border-top: 2px solid #eee;
+            margin-top: 20px;
+        }
+        .view-count span {
+            font-weight: 700;
+            color: #2c3e50;
+            font-size: 20px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #ddd;
+            border-radius: 6px;
+            font-size: 16px;
+            margin-bottom: 20px;
+        }
+        .user-notice {
+            background: #d4edda;
+            border: 1px solid #28a745;
+            color: #155724;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        .user-notice h2 {
+            color: #155724;
+            margin-bottom: 10px;
+        }
+        .color-row {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            margin-top: 10px;
+        }
+        .bg-preview {
+            width: 100%;
+            height: 100px;
+            border-radius: 6px;
+            border: 2px dashed #ccc;
+            margin-top: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #999;
+            background: #f8f9fa;
+            overflow: hidden;
+        }
+        .bg-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .admin-badge {
+            background: #e67e22;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .user-badge {
+            background: #2ecc71;
+            color: #fff;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 14px;
+        }
+        .toolbar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+        .toolbar button {
+            margin: 0;
+            padding: 8px 15px;
+            font-size: 14px;
+        }
+        .user-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+        .user-table th,
+        .user-table td {
+            border: 1px solid #ddd;
+            padding: 10px;
+            text-align: left;
+        }
+        .user-table th {
+            background: #4a6cf7;
+            color: #fff;
+        }
+        .user-table tr:nth-child(even) {
+            background: #f8f9fa;
+        }
+        .user-table tr:hover {
+            background: #e8f0fe;
+        }
+        .empty-msg {
+            text-align: center;
+            color: #999;
+            padding: 20px;
+        }
+        .img-item {
+            position: relative;
+            display: inline-block;
+            margin: 10px;
+        }
+        .img-item .del-img-btn {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #e74c3c;
+            color: #fff;
+            border: none;
+            border-radius: 50%;
+            width: 25px;
+            height: 25px;
+            cursor: pointer;
+            font-size: 14px;
+            line-height: 25px;
+            text-align: center;
+        }
+        .img-item .del-img-btn:hover {
+            background: #c0392b;
+        }
+        @media (max-width:600px) {
+            .container {
+                padding: 20px;
+            }
+            .header {
+                flex-direction: column;
+                text-align: center;
+            }
+            .color-row {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .toolbar {
+                flex-direction: column;
+            }
+            .text-item {
+                padding-right: 10px;
+                padding-bottom: 40px;
+            }
+            .text-item .btn-group {
+                position: static;
+                margin-top: 10px;
+                flex-wrap: wrap;
+            }
+        }
+    </style>
+</head>
+<body id="mainBody">
+
+    <!-- ====== ĐĂNG NHẬP ====== -->
+    <div class="container" id="authContainer">
+        <h1>🔐 Đăng Nhập</h1>
+
+        <!-- Admin Login -->
+        <form id="adminLoginForm">
+            <input type="text" id="adminUsername" placeholder="Tên đăng nhập Admin" required>
+            <input type="password" id="adminPassword" placeholder="Mật khẩu Admin" required>
+            <button class="btn-admin" type="submit">👑 Đăng Nhập Admin</button>
+            <div class="error" id="adminError">❌ Sai tên hoặc mật khẩu Admin!</div>
+        </form>
+
+        <div class="divider"><span>HOẶC</span></div>
+
+        <!-- User Login -->
+        <form id="userLoginForm">
+            <input type="text" id="userUsername" placeholder="Tên đăng nhập Người chơi" required>
+            <input type="password" id="userPassword" placeholder="Mật khẩu Người chơi" required>
+            <button class="btn-user" type="submit">🎮 Đăng Nhập Người Chơi</button>
+            <div class="error" id="userError">❌ Sai tên hoặc mật khẩu Người chơi!</div>
+        </form>
+
+        <div class="switch-link" onclick="showRegister()">Chưa có tài khoản người chơi? Đăng ký ngay</div>
+    </div>
+
+    <!-- ====== ĐĂNG KÝ NGƯỜI CHƠI ====== -->
+    <div class="container" id="registerContainer" style="display:none;">
+        <h1>📝 Đăng Ký Người Chơi</h1>
+        <form id="registerForm">
+            <input type="text" id="regUsername" placeholder="Tên đăng nhập" required>
+            <input type="password" id="regPassword" placeholder="Mật khẩu" required>
+            <input type="password" id="regConfirmPassword" placeholder="Xác nhận mật khẩu" required>
+            <button class="btn-register" type="submit">📝 Đăng Ký</button>
+            <div class="error" id="regError"></div>
+            <div class="success" id="regSuccess">✅ Đăng ký thành công! Vui lòng đăng nhập.</div>
+            <div class="switch-link" onclick="showLogin()">Đã có tài khoản? Đăng nhập</div>
+        </form>
+    </div>
+
+    <!-- ====== TRANG ADMIN ====== -->
+    <div class="panel" id="adminPanel">
+        <div class="header">
+            <h1>⚙️ Quản Trị Web <span class="admin-badge">Admin</span></h1>
+            <button onclick="logout()">Đăng Xuất</button>
+        </div>
+
+        <input class="search-box" id="searchInput" placeholder="🔍 Tìm kiếm...">
+
+        <div class="card">
+            <h2>🎨 Chỉnh Giao Diện</h2>
+            <div style="margin-bottom:15px;">
+                <label><strong>Màu nền:</strong></label>
+                <div class="color-row">
+                    <input type="color" id="bgColor" value="#f0f2f5">
+                    <button onclick="changeBgColor()">Áp dụng</button>
+                    <button class="danger" onclick="resetBgColor()">Mặc định</button>
+                </div>
+            </div>
+            <div>
+                <label><strong>Ảnh nền:</strong></label>
+                <input type="file" id="bgImageInput" accept="image/*">
+                <button onclick="changeBgImage()">Áp dụng</button>
+                    <button class="danger" onclick="resetBgImage()">Xóa</button>
+                    <div class="bg-preview" id="bgPreview">Chưa có ảnh nền</div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h2>📷 Thêm Ảnh</h2>
+                <input type="file" id="imageInput" accept="image/*">
+                <button onclick="addImage()">➕ Thêm Ảnh</button>
+                <div class="preview" id="imagePreview">Ảnh sẽ hiển thị ở đây</div>
+                <div id="imageList"></div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Thêm Văn Bản</h2>
+                <div class="toolbar">
+                    <button onclick="insertImageTag()">🖼️ Chèn ảnh</button>
+                    <button onclick="insertBold()"><b>B</b></button>
+                    <button onclick="insertItalic()"><i>I</i></button>
+                    <button onclick="insertUnderline()"><u>U</u></button>
+                </div>
+                <textarea id="textInput" placeholder="Nhập nội dung... Dùng [img]link_anh[/img] để chèn ảnh"></textarea>
+                <div>
+                    <button onclick="addText()">➕ Thêm</button>
+                    <button class="copy-btn" onclick="copyAllText()">📋 Copy Tất Cả</button>
+                </div>
+                <div class="preview" id="textPreview"></div>
+            </div>
+
+            <div class="card">
+                <h2>👥 Danh Sách Người Chơi</h2>
+                <button onclick="refreshUserList()">🔄 Làm mới</button>
+                <button class="danger" onclick="clearAllUsers()">🗑️ Xóa Tất Cả</button>
+                <div id="userListContainer"><div class="empty-msg">Chưa có người chơi nào</div></div>
+            </div>
+
+            <div class="view-count">👁️ Lượt xem: <span id="viewCount">0</span></div>
+        </div>
+
+        <!-- ====== TRANG NGƯỜI CHƠI ====== -->
+        <div class="panel" id="userPanel">
+            <div class="header">
+                <h1>🎮 Trang Người Chơi <span class="user-badge">User</span></h1>
+                <button onclick="logout()">Đăng Xuất</button>
+            </div>
+
+            <div class="user-notice">
+                <h2>🎉 Chào mừng bạn!</h2>
+                <p>Bạn đang xem nội dung với tư cách <strong>Người chơi</strong></p>
+                <p style="margin-top:5px;font-size:14px;">👀 Bạn chỉ có thể <strong>xem</strong> nội dung, không thể chỉnh sửa!</p>
+            </div>
+
+            <div class="card">
+                <h2>📷 Ảnh</h2>
+                <div class="preview" id="userImagePreview">Chưa có ảnh</div>
+            </div>
+
+            <div class="card">
+                <h2>📝 Văn Bản</h2>
+                <div class="preview" id="userTextPreview"></div>
+            </div>
+
+            <div class="view-count">👁️ Lượt xem: <span id="userViewCount">0</span></div>
+        </div>
+
+        <script>
+            // ====== TÀI KHOẢN ADMIN (ẨN TRONG CODE) ======
+            var ADMIN_USER = 'Trung25052012';
+            var ADMIN_PASS = '62838382828e';
+
+            // ====== LẤY ELEMENT ======
+            var mainBody = document.getElementById('mainBody');
+            var authContainer = document.getElementById('authContainer');
+            var registerContainer = document.getElementById('registerContainer');
+            var adminLoginForm = document.getElementById('adminLoginForm');
+            var userLoginForm = document.getElementById('userLoginForm');
+            var registerForm = document.getElementById('registerForm');
+            var adminPanel = document.getElementById('adminPanel');
+            var userPanel = document.getElementById('userPanel');
+            var adminError = document.getElementById('adminError');
+            var userError = document.getElementById('userError');
+            var regError = document.getElementById('regError');
+            var regSuccess = document.getElementById('regSuccess');
+
+            // ====== QUẢN LÝ NGƯỜI CHƠI ======
+            var users = JSON.parse(localStorage.getItem('users')) || [];
+
+            function saveUsers() {
+                localStorage.setItem('users', JSON.stringify(users));
+            }
+
+            function renderUserList() {
+                var container = document.getElementById('userListContainer');
+                if (users.length === 0) {
+                    container.innerHTML = '<div class="empty-msg">Chưa có người chơi nào</div>';
+                    return;
+                }
+                var html =
+                    '<table class="user-table"><thead><tr><th>STT</th><th>Tên</th><th>Mật khẩu</th><th>Thời gian</th></tr></thead><tbody>';
+                for (var i = 0; i < users.length; i++) {
+                    html += '<tr><td>' + (i + 1) + '</td><td>' + users[i].username + '</td><td>' + users[i].password +
+                        '</td><td>' + users[i].time + '</td></tr>';
+                }
+                html += '</tbody></table>';
+                container.innerHTML = html;
+            }
+
+            function refreshUserList() {
+                users = JSON.parse(localStorage.getItem('users')) || [];
+                renderUserList();
+            }
+
+            function clearAllUsers() {
+                if (confirm('Bạn có chắc muốn xóa tất cả người chơi?')) {
+                    users = [];
+                    saveUsers();
+                    renderUserList();
+                }
+            }
+
+            // ====== HIỂN THỊ FORM ======
+            function showLogin() {
+                authContainer.style.display = 'block';
+                registerContainer.style.display = 'none';
+                document.querySelector('#authContainer h1').textContent = '🔐 Đăng Nhập';
+                adminError.style.display = 'none';
+                userError.style.display = 'none';
+                regError.style.display = 'none';
+                regSuccess.style.display = 'none';
+            }
+
+            function showRegister() {
+                authContainer.style.display = 'none';
+                registerContainer.style.display = 'block';
+                regError.style.display = 'none';
+                regSuccess.style.display = 'none';
+            }
+
+            // ====== XỬ LÝ ĐĂNG KÝ NGƯỜI CHƠI ======
+            registerForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var username = document.getElementById('regUsername').value.trim();
+                var password = document.getElementById('regPassword').value.trim();
+                var confirm = document.getElementById('regConfirmPassword').value.trim();
+
+                regError.style.display = 'none';
+                regSuccess.style.display = 'none';
+
+                if (!username || !password || !confirm) {
+                    regError.textContent = '❌ Vui lòng nhập đầy đủ thông tin!';
+                    regError.style.display = 'block';
+                    return;
+                }
+
+                if (password !== confirm) {
+                    regError.textContent = '❌ Mật khẩu xác nhận không khớp!';
+                    regError.style.display = 'block';
+                    return;
+                }
+
+                if (password.length < 6) {
+                    regError.textContent = '❌ Mật khẩu phải có ít nhất 6 ký tự!';
+                    regError.style.display = 'block';
+                    return;
+                }
+
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].username === username) {
+                        regError.textContent = '❌ Tên đăng nhập đã tồn tại!';
+                        regError.style.display = 'block';
+                        return;
+                    }
+                }
+
+                var now = new Date();
+                var timeStr = now.getHours() + ':' + now.getMinutes() + ' ' + now.getDate() + '/' + (now.getMonth() + 1) +
+                    '/' + now.getFullYear();
+
+                users.push({
+                    username: username,
+                    password: password,
+                    time: timeStr
+                });
+                saveUsers();
+                renderUserList();
+
+                regSuccess.style.display = 'block';
+                document.getElementById('regUsername').value = '';
+                document.getElementById('regPassword').value = '';
+                document.getElementById('regConfirmPassword').value = '';
+
+                setTimeout(function() {
+                    showLogin();
+                    regSuccess.style.display = 'none';
+                    alert('✅ Đăng ký thành công! Vui lòng đăng nhập.');
+                }, 1500);
+            });
+
+            // ====== XỬ LÝ ĐĂNG NHẬP ADMIN ======
+            adminLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var username = document.getElementById('adminUsername').value.trim();
+                var password = document.getElementById('adminPassword').value.trim();
+
+                adminError.style.display = 'none';
+
+                if (username === ADMIN_USER && password === ADMIN_PASS) {
+                    authContainer.style.display = 'none';
+                    registerContainer.style.display = 'none';
+                    adminPanel.style.display = 'block';
+                    userPanel.style.display = 'none';
+                    updateViewCount();
+                    renderUserList();
+                    loadTexts();
+                    loadImages();
+                    return;
+                }
+
+                adminError.textContent = '❌ Sai tên đăng nhập hoặc mật khẩu Admin!';
+                adminError.style.display = 'block';
+            });
+
+            // ====== XỬ LÝ ĐĂNG NHẬP NGƯỜI CHƠI ======
+            userLoginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                var username = document.getElementById('userUsername').value.trim();
+                var password = document.getElementById('userPassword').value.trim();
+
+                userError.style.display = 'none';
+
+                for (var i = 0; i < users.length; i++) {
+                    if (users[i].username === username && users[i].password === password) {
+                        authContainer.style.display = 'none';
+                        registerContainer.style.display = 'none';
+                        adminPanel.style.display = 'none';
+                        userPanel.style.display = 'block';
+                        updateViewCount();
+                        loadTextsToUser();
+                        loadImagesToUser();
+                        return;
+                    }
+                }
+
+                userError.textContent = '❌ Sai tên đăng nhập hoặc mật khẩu Người chơi!';
+                userError.style.display = 'block';
+            });
+
+            // ====== ĐĂNG XUẤT ======
+            function logout() {
+                adminPanel.style.display = 'none';
+                userPanel.style.display = 'none';
+                authContainer.style.display = 'block';
+                registerContainer.style.display = 'none';
+                document.getElementById('adminUsername').value = '';
+                document.getElementById('adminPassword').value = '';
+                document.getElementById('userUsername').value = '';
+                document.getElementById('userPassword').value = '';
+                adminError.style.display = 'none';
+                userError.style.display = 'none';
+                document.querySelector('#authContainer h1').textContent = '🔐 Đăng Nhập';
+            }
+
+            // ====== ĐẾM LƯỢT XEM ======
+            var views = parseInt(localStorage.getItem('views')) || 0;
+
+            function updateViewCount() {
+                views++;
+                localStorage.setItem('views', views);
+                document.getElementById('viewCount').textContent = views;
+                document.getElementById('userViewCount').textContent = views;
+            }
+            document.getElementById('viewCount').textContent = views;
+            document.getElementById('userViewCount').textContent = views;
+
+            // ====== QUẢN LÝ VĂN BẢN ======
+            var texts = JSON.parse(localStorage.getItem('adminTexts')) || [];
+
+            function saveTexts() {
+                localStorage.setItem('adminTexts', JSON.stringify(texts));
+            }
+
+            function renderTexts() {
+                var container = document.getElementById('textPreview');
+                container.innerHTML = '';
+                if (texts.length === 0) {
+                    container.innerHTML = '<div class="empty-msg">Chưa có văn bản nào</div>';
+                    return;
+                }
+                for (var i = 0; i < texts.length; i++) {
+                    var div = document.createElement('div');
+                    div.className = 'text-item';
+                    div.innerHTML = parseTextWithImages(texts[i]) +
+                        '<div class="btn-group"><button class="copy-btn" onclick="copyText(this)">📋 Copy</button><button class="del-btn" onclick="deleteText(' +
+                        i + ')">🗑️ Xóa</button></div>';
+                    container.appendChild(div);
+                }
+                syncTextToUser();
+            }
+
+            function addText() {
+                var text = document.getElementById('textInput').value.trim();
+                if (text) {
+                    texts.push(text);
+                    saveTexts();
+                    renderTexts();
+                    document.getElementById('textInput').value = '';
+                } else {
+                    alert('Vui lòng nhập nội dung!');
+                }
+            }
+
+            function deleteText(index) {
+                if (confirm('Bạn có chắc muốn xóa văn bản này?')) {
+                    texts.splice(index, 1);
+                    saveTexts();
+                    renderTexts();
+                }
+            }
+
+            function loadTexts() {
+                renderTexts();
+            }
+
+            function syncTextToUser() {
+                var container = document.getElementById('userTextPreview');
+                container.innerHTML = '';
+                if (texts.length === 0) {
+                    container.innerHTML = '<div class="empty-msg">Chưa có văn bản nào</div>';
+                    return;
+                }
+                for (var i = 0; i < texts.length; i++) {
+                    var div = document.createElement('div');
+                    div.className = 'text-item';
+                    div.innerHTML = parseTextWithImages(texts[i]);
+                    container.appendChild(div);
+                }
+            }
+
+            function loadTextsToUser() {
+                syncTextToUser();
+            }
+
+            // ====== QUẢN LÝ ẢNH ======
+            var images = JSON.parse(localStorage.getItem('adminImages')) || [];
+
+            function saveImages() {
+                localStorage.setItem('adminImages', JSON.stringify(images));
+            }
+
+            function renderImages() {
+                var container = document.getElementById('imageList');
+                var preview = document.getElementById('imagePreview');
+                container.innerHTML = '';
+                if (images.length === 0) {
+                    preview.innerHTML = 'Chưa có ảnh nào';
+                    return;
+                }
+                preview.innerHTML = '<p>📸 Danh sách ảnh:</p>';
+                for (var i = 0; i < images.length; i++) {
+                    var div = document.createElement('div');
+                    div.className = 'img-item';
+                    div.innerHTML = '<img src="' + images[i] + '" alt="Ảnh" style="max-width:200px;max-height:200px;border-radius:6px;">' +
+                        '<button class="del-img-btn" onclick="deleteImage(' + i + ')">✕</button>';
+                    container.appendChild(div);
+                    preview.appendChild(div);
+                }
+                syncImagesToUser();
+            }
+
+            function addImage() {
+                var fileInput = document.getElementById('imageInput');
+                var file = fileInput.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function(event) {
+                        images.push(event.target.result);
+                        saveImages();
+                        renderImages();
+                        document.getElementById('imageInput').value = '';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Vui lòng chọn ảnh!');
+                }
+            }
+
+            function deleteImage(index) {
+                if (confirm('Bạn có chắc muốn xóa ảnh này?')) {
+                    images.splice(index, 1);
+                    saveImages();
+                    renderImages();
+                }
+            }
+
+            function loadImages() {
+                renderImages();
+            }
+
+            function syncImagesToUser() {
+                var container = document.getElementById('userImagePreview');
+                container.innerHTML = '';
+                if (images.length === 0) {
+                    container.innerHTML = 'Chưa có ảnh nào';
+                    return;
+                }
+                for (var i = 0; i < images.length; i++) {
+                    var div = document.createElement('div');
+                    div.className = 'img-item';
+                    div.innerHTML = '<img src="' + images[i] + '" alt="Ảnh" style="max-width:200px;max-height:200px;border-radius:6px;">';
+                    container.appendChild(div);
+                }
+            }
+
+            function loadImagesToUser() {
+                syncImagesToUser();
+            }
+
+            // ====== HÀM XỬ LÝ VĂN BẢN ======
+            function parseTextWithImages(text) {
+                var parts = text.split(/\[img\]|\[\/img\]/);
+                var result = '';
+                for (var i = 0; i < parts.length; i++) {
+                    if (i % 2 === 1) {
+                        result += '<img src="' + parts[i] + '" alt="Ảnh" onerror="this.style.display=\'none\'">';
+                    } else {
+                        result += parts[i];
+                    }
+                }
+                return result;
+            }
+
+            // ====== CHỨC NĂNG COPY ======
+            function copyText(btn) {
+                var textItem = btn.closest('.text-item');
+                var text = textItem.textContent.replace('📋 Copy', '').replace('🗑️ Xóa', '').trim();
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(text).then(function() {
+                        btn.textContent = '✅ Done!';
+                        setTimeout(function() {
+                            btn.textContent = '📋 Copy';
+                        }, 2000);
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = text;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    btn.textContent = '✅ Done!';
+                    setTimeout(function() {
+                        btn.textContent = '📋 Copy';
+                    }, 2000);
+                }
+            }
+
+            function copyAllText() {
+                var allText = texts.join('\n\n');
+                if (!allText) {
+                    alert('Không có nội dung để copy!');
+                    return;
+                }
+                if (navigator.clipboard) {
+                    navigator.clipboard.writeText(allText).then(function() {
+                        alert('✅ Đã copy tất cả văn bản!');
+                    });
+                } else {
+                    var ta = document.createElement('textarea');
+                    ta.value = allText;
+                    document.body.appendChild(ta);
+                    ta.select();
+                    document.execCommand('copy');
+                    document.body.removeChild(ta);
+                    alert('✅ Đã copy tất cả văn bản!');
+                }
+            }
+
+            // ====== CÔNG CỤ NHẬP LIỆU ======
+            function insertImageTag() {
+                var ta = document.getElementById('textInput');
+                var url = prompt('Nhập link ảnh (URL):', 'https://example.com/image.jpg');
+                if (url) {
+                    var start = ta.selectionStart,
+                        end = ta.selectionEnd,
+                        text = ta.value;
+                    var insert = '[img]' + url + '[/img]';
+                    ta.value = text.substring(0, start) + insert + text.substring(end);
+                    ta.focus();
+                    ta.selectionStart = ta.selectionEnd = start + insert.length;
+                }
+            }
+
+            function insertBold() { wrapText('**', '**'); }
+
+            function insertItalic() { wrapText('*', '*'); }
+
+            function insertUnderline() { wrapText('__', '__'); }
+
+            function wrapText(open, close) {
+                var ta = document.getElementById('textInput');
+                var start = ta.selectionStart,
+                    end = ta.selectionEnd,
+                    text = ta.value;
+                var selected = text.substring(start, end);
+                var insert = open + selected + close;
+                ta.value = text.substring(0, start) + insert + text.substring(end);
+                ta.focus();
+                ta.selectionStart = start;
+                ta.selectionEnd = start + insert.length;
+            }
+
+            // ====== CHỨC NĂNG GIAO DIỆN ======
+            function loadSavedTheme() {
+                var savedBgColor = localStorage.getItem('bgColor');
+                var savedBgImage = localStorage.getItem('bgImage');
+                if (savedBgColor) {
+                    mainBody.style.backgroundColor = savedBgColor;
+                    document.getElementById('bgColor').value = savedBgColor;
+                }
+                if (savedBgImage) {
+                    mainBody.style.backgroundImage = 'url(' + savedBgImage + ')';
+                    mainBody.className = 'bg-custom';
+                    document.getElementById('bgPreview').innerHTML = '<img src="' + savedBgImage + '" alt="Ảnh nền">';
+                }
+            }
+            loadSavedTheme();
+
+            function changeBgColor() {
+                var color = document.getElementById('bgColor').value;
+                mainBody.style.backgroundColor = color;
+                mainBody.style.backgroundImage = 'none';
+                mainBody.className = '';
+                localStorage.setItem('bgColor', color);
+                localStorage.removeItem('bgImage');
+                document.getElementById('bgPreview').innerHTML = 'Chưa có ảnh nền';
+            }
+
+            function resetBgColor() {
+                mainBody.style.backgroundColor = '#f0f2f5';
+                document.getElementById('bgColor').value = '#f0f2f5';
+                localStorage.removeItem('bgColor');
+            }
+
+            function changeBgImage() {
+                var fileInput = document.getElementById('bgImageInput');
+                var file = fileInput.files[0];
+                if (file) {
+                    var reader = new FileReader();
+                    reader.onload = function(event) {
+                        var url = event.target.result;
+                        mainBody.style.backgroundImage = 'url(' + url + ')';
+                        mainBody.className = 'bg-custom';
+                        localStorage.setItem('bgImage', url);
+                        document.getElementById('bgPreview').innerHTML = '<img src="' + url + '" alt="Ảnh nền">';
+                    };
+                    reader.readAsDataURL(file);
+                } else {
+                    alert('Vui lòng chọn ảnh!');
+                }
+            }
+
+            function resetBgImage() {
+                mainBody.style.backgroundImage = 'none';
+                mainBody.className = '';
+                localStorage.removeItem('bgImage');
+                document.getElementById('bgPreview').innerHTML = 'Chưa có ảnh nền';
+                document.getElementById('bgImageInput').value = '';
+            }
+
+            // ====== TÌM KIẾM ======
+            document.getElementById('searchInput').addEventListener('input', function() {
+                var keyword = this.value.toLowerCase().trim();
+                var cards = document.querySelectorAll('#adminPanel .card');
+                for (var i = 0; i < cards.length; i++) {
+                    var content = cards[i].textContent.toLowerCase();
+                    cards[i].style.display = (content.indexOf(keyword) !== -1 || keyword === '') ? 'block' : 'none';
+                }
+            });
+
+            // ====== KHỞI TẠO ======
+            renderUserList();
+            loadTexts();
+            loadImages();
+            console.log('✅ Hệ thống sẵn sàng!');
+        </script>
+    </body>
+    </html>
